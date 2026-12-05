@@ -132,14 +132,8 @@ class ProfilesDaemon:
         self._selected_profile = (
             self._active_profile
         )  # Last profile received by Set(ActiveProfile)
-        self._profiles = [
-            {
-                "Profile": GLib.Variant("s", profile),
-                "CpuDriver": GLib.Variant("s", "tlp"),
-                "PlatformDriver": GLib.Variant("s", "tlp"),
-            }
-            for profile in AVAILABLE_PROFILES
-        ]
+        self._on_battery = False  # From UPower's OnBattery, see _watch_power_source()
+        self._upower: Gio.DBusProxy | None = None
         self._performance_degraded = ""
         self._actions: list[str] = []
         self._actions_info = []
@@ -205,6 +199,8 @@ class ProfilesDaemon:
                 self._on_name_lost,
             )
         )
+
+        self._watch_power_source()
 
         # Wait for bus name acquisition result with timeout
         context = GLib.MainContext.default()
@@ -460,7 +456,7 @@ class ProfilesDaemon:
         elif property_name == "PerformanceDegraded":
             retval = GLib.Variant("s", self._performance_degraded)
         elif property_name == "Profiles":
-            retval = GLib.Variant("aa{sv}", self._profiles)
+            retval = GLib.Variant("aa{sv}", self._get_profiles())
         elif property_name == "Actions":
             retval = GLib.Variant("as", self._actions)
         elif property_name == "ActionsInfo":
@@ -503,6 +499,10 @@ class ProfilesDaemon:
             # Check authorization
             if not self._check_polkit_auth(sender, f"{BUS_NAME}.switch-profile"):
                 self._logger.error(f"{_logtag}: Not authorized to switch profile")
+                return False
+
+            if profile == "performance" and self._on_battery:
+                self._logger.error(f"{_logtag}: Profile 'performance' is not available on battery")
                 return False
 
             # User (manually) changes profile
@@ -603,6 +603,11 @@ class ProfilesDaemon:
             self._logger.error(f"{_logtag}: Invalid profile '{profile}'")
             return False
 
+        # Holds and the return from a hold can still ask for performance on battery
+        if profile == "performance" and self._on_battery:
+            self._logger.info("On battery: applying 'balanced' instead of 'performance'")
+            profile = "balanced"
+
         self._logger.info(f"Run detached TLP to apply profile '{profile}'")
         _ = subprocess.Popen(
             ["tlp", f"{profile}"],
@@ -639,6 +644,68 @@ class ProfilesDaemon:
         self._logger.debug(f"{_logtag}: Current TLP profile is '{tlp_profile}'")
 
         return tlp_profile
+
+    # --- Power source: no performance profile on battery
+
+    def _get_profiles(self) -> list[dict[str, GLib.Variant]]:
+        # Profiles offered to the desktop: performance only on AC
+        return [
+            {
+                "Profile": GLib.Variant("s", profile),
+                "CpuDriver": GLib.Variant("s", "tlp"),
+                "PlatformDriver": GLib.Variant("s", "tlp"),
+            }
+            for profile in AVAILABLE_PROFILES
+            if not (profile == "performance" and self._on_battery)
+        ]
+
+    def _watch_power_source(self) -> None:
+        # Follow UPower's OnBattery; without UPower, behave as if on AC
+        _logtag = f"{_method_name()}()"
+
+        try:
+            self._upower = Gio.DBusProxy.new_sync(
+                self._connection,
+                Gio.DBusProxyFlags.NONE,
+                None,
+                "org.freedesktop.UPower",
+                "/org/freedesktop/UPower",
+                "org.freedesktop.UPower",
+                None,
+            )
+        except GLib.Error as e:
+            self._logger.warning(f"{_logtag}: UPower not available: {e}")
+            return
+
+        self._upower.connect("g-properties-changed", self._on_upower_changed)
+        self._update_power_source()
+
+    def _on_upower_changed(self, proxy, changed, invalidated) -> None:
+        if "OnBattery" in changed.unpack():
+            self._update_power_source()
+
+    def _update_power_source(self) -> None:
+        value = self._upower.get_cached_property("OnBattery") if self._upower else None
+        on_battery = value is not None and value.get_boolean()
+        if on_battery == self._on_battery:
+            return
+
+        self._on_battery = on_battery
+        self._logger.info(f"Power source: {'battery' if on_battery else 'AC'}")
+        self._signal_properties_changed(
+            {"Profiles": GLib.Variant("aa{sv}", self._get_profiles())}, []
+        )
+
+        if on_battery:
+            # TLP's own switch to battery leaves performance in most cases;
+            # check after it had time to run and catch the rest.
+            GLib.timeout_add_seconds(5, self._leave_performance)
+
+    def _leave_performance(self) -> bool:
+        if self._on_battery and self._get_tlp_profile() == "performance":
+            self._logger.info("On battery: leaving 'performance' for 'balanced'")
+            self._apply_profile_with_tlp("balanced")
+        return GLib.SOURCE_REMOVE
 
     # --- PolicyKit helper
 
