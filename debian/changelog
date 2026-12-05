@@ -1,0 +1,542 @@
+tlp (1.12~git20261126.231b6b1-0henn1) resolute; urgency=medium
+
+  * Local build of upstream main 231b6b1 (1.12 dev) with debian/current
+    packaging.
+
+ -- henn <henn@localhost>  Sat, 05 Dec 2026 13:57:56 +0700
+
+tlp (1.11.0-1) unstable; urgency=medium
+
+  * New upstream version 1.11.0
+
+  [ Thomas Koch ]
+  * Install tlp-pd init.d script
+
+ -- Thomas Koch <linrunner@gmx.net>  Thu, 12 Nov 2026 07:24:42 +0100
+
+tlp (1.10.2-1) unstable; urgency=medium
+
+  * New upstream version 1.10.2
+
+  [ Raphaël Halimi ]
+  * debian/copyright: update format URI
+  * Add basic debian/upstream/metadata
+  * debian/watch: tuning
+    - Use "Dist" instead of "Owner/Project"
+    - Mangle upstream version to sort pre-releases before final releases
+    - Mangle download URL to match archives found on the tags page
+  * Enable default Salsa CI pipeline
+  * Bump Standards-Version to 4.7.4
+    - debian/control: remove redundant "Priority" field
+
+  [ Thomas Koch ]
+  * Ubuntu: fix concurrent make jam on build servers
+    - debian/rules: override dh_auto_install with make -j1
+
+ -- Thomas Koch <linrunner@gmx.net>  Fri, 03 Jul 2026 13:11:42 +0200
+
+tlp (1.10.1-1) unstable; urgency=medium
+
+  * New upstream version 1.10.1
+
+ -- Thomas Koch <linrunner@gmx.net>  Tue, 28 Apr 2026 11:11:42 +0200
+
+tlp (1.10.0-1) unstable; urgency=medium
+
+  * New upstream version 1.10.0
+
+  [ Thomas Koch ]
+  * Remove dependency on python3-dbus
+  * tlp.service: start after install, no restart on upgrade
+
+  [ Raphaël Halimi ]
+  * debian/copyright: update copyright years
+
+ -- Thomas Koch <linrunner@gmx.net>  Mon, 20 Apr 2026 08:42:21 +0200
+
+tlp (1.9.1-1) unstable; urgency=high
+
+  * New upstream version 1.9.1
+
+  [ Thomas Koch ]
+  * Drop unnecessary tlp-pd.maintscript
+
+ -- Thomas Koch <linrunner@gmx.net>  Wed, 07 Jan 2026 07:07:42 +0100
+
+tlp (1.9.0-1) unstable; urgency=medium
+
+  * New upstream version 1.9.0
+
+  [ Thomas Koch ]
+  * New sub-package tlp-pd
+  * Drop lintian overrides
+  * Update descriptions
+  * Cleanup copyright
+
+  [ Raphaël Halimi ]
+  * Bump Standards-Version to 4.7.2
+  * debian/watch: update to v5 format
+
+ -- Thomas Koch <linrunner@gmx.net>  Mon, 01 Dec 2025 08:18:24 +0100
+
+tlp (1.8.0-1) unstable; urgency=medium
+
+  * New upstream version 1.8.0
+
+  [ Thomas Koch ]
+  * Update debian/copyright
+  * Update lintian overrides
+  * Bump Standards-Version to 4.7.0
+
+  [ Raphaël Halimi ]
+  * debian/watch: align with current debhelper template
+
+ -- Thomas Koch <linrunner@gmx.net>  Thu, 13 Feb 2025 19:23:42 +0100
+
+tlp (1.7.0-1) unstable; urgency=medium
+
+  * New upstream version 1.7.0
+
+  [ Thomas Koch ]
+  * Add bash completion for run-on-ac, run-on-bat
+  * Add Fish completion
+  * Remove tpacpi-bat
+  * Remove Suggests providing x86_energy_perf_policy
+  * Update debian/copyright
+  * Add Conflicts: tuned
+  * Update lintian overrides
+  * Collect remaining files from usr/lib (DEP-17)
+
+ -- Thomas Koch <linrunner@gmx.net>  Fri, 27 Sep 2024 07:24:42 +0200
+
+tlp (1.6.1-1) unstable; urgency=medium
+
+  * New upstream version 1.6.1
+
+ -- Thomas Koch <linrunner@gmx.net>  Sat, 16 Sep 2023 14:32:21 +0200
+
+tlp (1.6.0-1) unstable; urgency=medium
+
+  * New upstream version 1.6.0
+
+  [ Thomas Koch ]
+  * tlp-rdw: relocate NetworkManager hook
+    - Install to /usr/lib/NetworkManager/dispatcher.d/99tlp-rdw-nm
+    - rm_conffile /etc/NetworkManager/dispatcher.d/99tlp-rdw-nm
+  * Add ZSH completion
+  * Add deprecated.conf
+  * Remove Suggests: acpi-call-dkms
+  * Bump Standards-Version to 4.6.2
+  * Update lintian overrides
+  * Remove debian/source/options
+
+  [ Raphaël Halimi ]
+  * Revert UsrMerge changes for Bookworm (Closes: #1034233)
+
+ -- Thomas Koch <linrunner@gmx.net>  Thu, 24 Aug 2023 05:42:42 +0200
+
+tlp (1.5.0-1) unstable; urgency=medium
+
+  * [31238c8] New upstream version 1.5.0
+
+  [ Thomas Koch ]
+  * [829f496] Remove dependency on wireless-tools
+  * [ad74045] Add nfc command
+  * [f25a3d9] Add Conflicts: power-profiles-daemon
+  * [78494ab] maintscripts: refactor (un)masking of conflicting services
+  * [5ff87af] Implement UsrMerge
+      - Install systemd and udev files in /usr/lib
+      - Add backwards compatibility symlink for systemd resume hook
+      - Bump debhelper compatibility level to 13
+  * [5c85b99] debian/rules: remove useless leftover argument to dh override
+  * [b7ac1b5] debian/control: remove Pre-Depends: dpkg (>= 1.17.14)
+  * [e8da258] debian/copyright: update copyright years
+
+  [ Raphaël Halimi ]
+  * [d64f5f2] Silence lintian false positive about bashism
+
+ -- Raphaël Halimi <raphael.halimi@gmail.com>  Thu, 03 Feb 2022 15:59:54 +0100
+
+tlp (1.4.0-1) unstable; urgency=medium
+
+  * [f3a319c] New upstream version 1.4.0 (LP: #1923737)
+
+  [ Thomas Koch ]
+  * [bc613b8] Remove dependency on lsb-base
+  * [babd6e5] Update package description
+  * [559264f] Bump debhelper compatibility level to 12
+  * [3e89fce] Mask/unmask power-profiles-daemon.service (LP: #1934944)
+
+  [ Raphaël Halimi ]
+  * [0d4086f] Remove '-guest' from Vcs-* URLs
+  * [ec2fce9] debian/watch: update to version 4
+  * [2686afe] Drop unused lintian overrides:
+      - testsuite-autopkgtest-missing
+      - manpage-without-executable
+  * [7448f28] Bump Standards-Version to 4.6.0
+  * [866222a] debian/copyright: update copyright years
+
+ -- Raphaël Halimi <raphael.halimi@gmail.com>  Mon, 27 Sep 2021 18:05:42 +0200
+
+tlp (1.3.1-2) unstable; urgency=medium
+
+  * [ac00297] debian/control: fix typo (Closes: #951364)
+
+ -- Raphaël Halimi <raphael.halimi@gmail.com>  Tue, 18 Feb 2020 13:09:27 +0100
+
+tlp (1.3.1-1) unstable; urgency=medium
+
+  * [de3f913] New upstream version 1.3.1 (bugfix release)
+    (Closes: #950702) (LP: #1861966)
+
+    Bugfixes:
+      - Issue #460: default CPU_ENERGY_PERF_POLICY_ON_BAT=power too aggressive
+
+ -- Raphaël Halimi <raphael.halimi@gmail.com>  Fri, 07 Feb 2020 08:43:42 +0100
+
+tlp (1.3.0-1) unstable; urgency=medium
+
+  * [8601123] New upstream version 1.3.0
+
+    New Features:
+
+      - New configuration scheme
+        + /etc/default/tlp is replaced by /etc/tlp.conf
+        + Settings are read in the following order:
+          - Intrinsic defaults
+          - /etc/tlp.d/*.conf - Drop-in customization snippets
+          - /etc/tlp.conf - User configuration
+          In case of identical parameters, the last occurrence has precedence
+        + Parse config files instead of sourcing --> no more shell expansion
+
+      - Battery Features, tlp-stat -b
+        + Charge thresholds: better checks for command line and configuration;
+          clearer error messages
+        + tlp discharge: error message "check your hardware" when battery
+          wasn't completely discharged (Issue #438)
+        + Distinguish between "no kernel support" for natacpi (< 4.17) and
+          "laptop not supported" (>= 4.17)
+        + Supplement battery status "Unknown" with "threshold may prevent
+          charging" when thresholds are available only
+
+      - General
+        + systemd: replace tlp-sleep.service with /lib/systemd/system-sleep/tlp
+
+      - Operation Mode AC/BAT
+        + TLP_PS_IGNORE: power supply class to ignore when determining operation
+          mode; workaround for laptops reporting incorrect AC or battery status
+          (Issue #446)
+
+      - PCI(e) devices
+        + PCIE_ASPM_ON_AC/BAT: add method 'powersupersave' (Issue #425)
+
+      - Processor
+        + CPU_ENERGY_PERF_POLICY_ON_AC/BAT: backward compatible merge of
+          settings for Intel energy vs. performance policies EPB
+          (ENERGY_PERF_POLICY_ON_AC/BAT) and HWP.EPP (CPU_HWP_ON_AC/BAT); when
+          HWP.EPP is available, EPB is not set; validate parameters; eliminate
+          external tool x86_energy_perf_policy for kernel >= 5.2
+
+      - tlp-stat
+        + Configuration: show file where the parameter comes from System Info:
+          - Show SELinux status
+          - Show RDW as 'disabled' when TLP is disabled as a whole
+          - Indicate persistent mode
+        + Intel CPU: don't show EPB values when HWP.EPP is active (see above)
+        + PCIe ASPM: show available policies
+        + Undervolting: remove "PHC kernel not available" message
+
+    Bugfixes:
+
+      - Battery Features
+        + Issue #415: ThinkPad X240 discharge BAT1 malfunction when BAT0 is not
+          installed
+
+      - Disks
+        + Fix NVMe detection on Linux 4.15
+
+      - tlp-stat
+        + Issue #430: ignore HID device batteries
+
+  * [66ef9d4] Merge changes from upstream Debian packaging
+  * [7071a4e] debian/copyright: update copyrights years
+  * [fcab431] Silence lintian about tlp.service manpage without executable
+  * [7222802] Bump Standards-Version to 4.5.0
+  * [85708e0] Add debian/NEWS entry to explain new configuration scheme
+
+ -- Raphaël Halimi <raphael.halimi@gmail.com>  Mon, 03 Feb 2020 13:04:49 +0100
+
+tlp (1.2.2-1) unstable; urgency=medium
+
+  * [e8bc815] New upstream version 1.2.2 (bugfix release)
+
+  Fixed bugs:
+
+  - Battery Features, tlp-stat -b
+    + Show data for batteries named other than BAT0/BAT1 (non-ThinkPads)
+    + Fix ThinkPad X1C6 discharge malfunction
+    + Separate checks for charge thresholds and recalibration
+    + Intelligible recommendation for tp-smapi on ThinkPad X220/T420 et al.
+    + Explain "Battery Features: Charge Thresholds and Recalibrate"
+
+  - Disks
+    + Fix type determination
+
+  - Operation Mode AC/BAT
+    + MacBookPro 5.3: workaround for false AC offline status
+
+  - Processor, tlp-stat -p
+    + Fix read of /sys/devices/system/cpu/cpufreq/boost
+    + x86_energy_perf_policy: detect unsupported CPUs in newer versions
+
+  - Radio Devices
+    + Make RESTORE_DEVICE_STATE_ON_STARTUP=1 persistent again
+
+  [ Thomas Koch ]
+  * [33ccb36] tlp.postinst/rm: remove mask/unmask of upstart hooks.
+  * [2102e62] debian/tlp.install: add /var/lib/tlp
+
+  [ Raphaël Halimi ]
+  * [15f1cb6] debian/rules: remove useless override_dh_auto_install
+    (TLP_WITH_SYSTEMD and TLP_WITH_ELOGIND are now enabled by default)
+
+ -- Raphaël Halimi <raphael.halimi@gmail.com>  Wed, 22 May 2019 16:52:45 +0200
+
+tlp (1.2.1-1) unstable; urgency=medium
+
+  * [9c53a90] New upstream version 1.2 (LP: #1814083)
+  * [c273e03] New upstream version 1.2.1 (bugfix release)
+
+  Highlights:
+
+  - Disks
+    + Support for NVMe, USB, IEEE1394 devices
+    + Support for multi queue I/O schedulers (blk-mq)
+
+  - General
+    + Manual mode: keep tlp ac/bat power settings (until reboot or tlp start)
+
+  - Graphics
+    + Intel GPU frequency limits
+
+  - Radio Devices
+    + tlp-rdw: new command to disable RDW actions temporarily (until reboot)
+    + USB_BLACKLIST_WWAN: disable by default
+
+  - ThinkPad Battery
+    + New native kernel API for battery features "natacpi"; used by default
+      for kernels >= 4.17
+    + Support ThinkPad 25, *80 (Coffee Lake) and all newer models
+    + tlp-stat: improved recommendations for external kernel modules
+
+  - USB
+    + Exclude scanners managed by libsane from autosuspend
+
+  [ Thomas Koch ]
+  * [047ba95] Remove all pm-utils related stuff
+  * [dcfe4a1] Demote linux-tools Recommends to Suggests and prefer generic
+    (LP: #1783455)
+  * [0bd7f4b] debian/install: reflect func.d changes
+  * [6148158] New command tlp-rdw
+  * [c4d9030] debian/tlp.docs: README --> README.md
+  * [e6fc28f] debian/control: use https for Homepage field
+
+  [ Raphaël Halimi ]
+  * [de3c365] Bump Standards-Version to 4.3.0
+  * [d180097] debian/copyright: update copyrights years
+  * [35e4c0a] debian/copyright: add AppStream metadata file license (MIT)
+  * [f1798c6] Remove obsolete lintian override about unusual WantedBy target
+    (fixed in lintian 2.5.118)
+  * [4178f68] Include upstream elogind sleep hook
+
+ -- Raphaël Halimi <raphael.halimi@gmail.com>  Tue, 02 Apr 2019 19:05:16 +0200
+
+tlp (1.1-2) unstable; urgency=medium
+
+  * [59b316a] Demote smartmontools from Recommends to Suggests
+    smartmontools dependencies end up pulling in a mail server, which may
+    not be wanted on desktop installations (Closes: 894150) (LP: 1758798)
+  * [56bc43f] debian/control: cosmetic changes
+  * [b407a57] debian/control: update Vcs-* URLs for Salsa migration
+  * [5538eec] README.Debian: fix mix up between stable/oldstable/oldoldstable
+  * [a78888a] Override lintian warning about unusual WantedBy target
+  * [7b94358] Override lintian warning about missing test suite
+
+ -- Raphaël Halimi <raphael.halimi@gmail.com>  Tue, 27 Mar 2018 15:02:15 +0200
+
+tlp (1.1-1) unstable; urgency=medium
+
+  * [44a3801] New upstream version 1.1
+
+    Highlights:
+
+    - Disks
+      + SATA_LINKPWR_ON_AC/BAT: try multiple values to support new recommended
+        ALPM policy "med_power_with_dipm" in kernel 4.15
+
+    - Processor
+      + ENERGY_PERF_POLICY_ON_AC/BAT: support changed values performance,
+        balance-performance, default, balance-power, power
+
+    - ThinkPad Battery
+      + Support ThinkPad 13 1st & 2nd Gen, E130; new tpacpi-bat version
+      + tlp-stat --psup: show ASLbase for tpacpi-bat (in device/path)
+      + tlp discharge: show state of battery and force_discharge
+
+    - USB
+      + USB_BLACKLIST_PRINTER: exclude printers from autosuspend
+
+  [ Thomas Koch ]
+  * [05ce2a3] Use upstream de.linrunner.tlp.metainfo.xml
+
+  [ Raphaël Halimi ]
+  * [484d00d] debian/gbp.conf: enforce pristine-tar usage
+  * [60287fa] debian/copyright: update copyrights years
+  * [2095e80] Bump Standards-Version to 4.1.3
+
+ -- Raphaël Halimi <raphael.halimi@gmail.com>  Thu, 25 Jan 2018 11:03:15 +0100
+
+tlp (1.0-1) unstable; urgency=medium
+
+  * [b811fae] New upstream version 1.0 (Closes: #850293)
+
+    Highlights:
+
+    - General
+      + TLP_PERSISTENT_DEFAULT: force battery settings on AC power
+        (or vice versa)
+
+    - Device bays
+      + BAY_POWEROFF_ON_AC: power off optical drive on AC power
+
+    - Graphics
+      + Blacklist all dGPU's by default and use kernel default for Runtime PM
+      + Improved compatibility with Bumblebee
+
+    - Processor
+      + CPU_HWP_ON_AC/BAT: HWP energy performance hints for Intel Skylake or
+        newer
+
+    - ThinkPad Battery
+      + RESTORE_THRESHOLDS_ON_BAT: restore charge thresholds when unplugging
+        AC
+      + Detect Intel Kaby Lake (*70) models
+      + tlp-stat: show "Charge total %" when more than one battery is present
+
+    - USB
+      Exclude certain devices from autosuspend to:
+      + Solve stability issues with bluetooth devices (USB_BLACKLIST_BTUSB)
+      + Enable phone charging (USB_BLACKLIST_PHONE)
+
+  [ Thomas Koch ]
+  * [639a7fe] debian/copyright,tlp.init: update copyright year
+  * [a5de719] debian/tlp.postinst,postrm: tlp-nop moved to /usr/share/tlp
+  * [00a4beb] debian/tlp.manpages: install everything in man/
+
+  [ Raphaël Halimi ]
+  * [b5691d7] debian/rules: use dh7 syntax
+  * [f6a1c00] debian/tlp.docs: remove changelog
+  * [faa8223] Use upstream init script
+  * [5a705f1] Bump Standards-Version to 4.0.1, no changes needed
+  * [070c629] Get rid of dh-systemd build-dep
+  * [d54e072] Recommend linux-cpupower on non-Ubuntu
+  * [9befab8] Add AppStream metadata (Closes: #838702)
+  * [4c3ff3f] Link tlp-rdw documentation directory to tlp
+  * [3de1e38] Add debian/README.Debian
+  * [65e57ae] debian/gbp.conf: add spaces around equal signs
+
+ -- Raphaël Halimi <raphael.halimi@gmail.com>  Mon, 21 Aug 2017 17:42:04 +0200
+
+tlp (0.9-3) unstable; urgency=low
+
+  * [be57ce6] Fix invocation of dh_gencontrol with $(SUBSTVARS)
+    Previous invocation lacked a double-dash before the options meant for
+    dpkg-gencontrol, so dh_gencontrol didn't actually add the substitution
+    variable (eg. linux-tools) to Recommends when building on Ubuntu.
+    Thanks to Thomas Koch for spotting this.
+
+ -- Raphaël Halimi <raphael.halimi@gmail.com>  Wed, 25 Jan 2017 01:35:31 +0100
+
+tlp (0.9-2) unstable; urgency=low
+
+  * [b8cbaa7] Recommend linux-tools on Ubuntu only (Closes: #852204)
+  * [da84365] Add missing dependency on lsb-base
+
+ -- Raphaël Halimi <raphael.halimi@gmail.com>  Sun, 22 Jan 2017 23:18:29 +0100
+
+tlp (0.9-1) unstable; urgency=medium
+
+  * New upstream version 0.9
+
+  [ Raphaël Halimi ]
+  * Merge changes from upstream's debian/current branch
+
+  [Thomas Koch]
+  * debian/rules: add 'make clean' to clean target
+  * debian/tlp.maintscript:
+    - add rm_conffile /etc/acpi/events/thinkpad-radiosw,
+      /etc/acpi/thinkpad-radiosw.sh (upstream removed feature)
+  * debian/tlp.postinst,postrm:
+    - upstream moved tlp-nop to /usr/share/tlp-pm/
+    - use deb-systemd-helper to mask/unmask systemd-rfkill.service
+  * debian/control:
+    - Standards-Version: 3.9.8
+    - point Vcs-git to https://...
+  * debian/watch: adapt to GitHub releases
+
+ -- Raphaël Halimi <raphael.halimi@gmail.com>  Tue, 13 Sep 2016 04:43:28 +0200
+
+tlp (0.8-1) unstable; urgency=low
+
+  [ Thomas Koch ]
+  * New upstream release
+  * debian/control:
+    - Add Recommends: linux-tools
+    - New Maintainer (Raphaël Halimi)
+  * debian/tlp.maintscript (new):
+    - add rm_conffile /etc/bash_completion.d/tlp
+      (upstream moved file to /usr/share/bash-completion/completions/)
+
+  [ Raphaël Halimi ]
+  * Remove debian/patches
+
+ -- Raphaël Halimi <raphael.halimi@gmail.com>  Tue, 11 Aug 2015 19:53:19 +0200
+
+tlp (0.7-1) unstable; urgency=low
+
+  [ Thomas Koch ]
+  * New upstream release
+  * Add patch (from upstream):
+    - 0001-Issue-124-tlp-recalibrate-fix-exitcode-check.patch
+  * debian/rules: support for non-systemd installs w/ pm-utils
+  * debian/control:
+    - Add depends: pciutils, usbutils
+    - Remove depends: util-linux (essential package)
+    - Long description updated
+  * debian/tlp.init: add option "status"
+  * debian/tlp.postinst: consider pm-utils dirs not present
+
+ -- Thomas Koch <linrunner@gmx.net>  Thu, 26 Feb 2015 18:51:42 +0100
+
+tlp (0.6-1) unstable; urgency=low
+
+  [ Thomas Koch ]
+  * New upstream release
+  * debian/rules: systemd support
+  * debian/control:
+    - Remove depends: pm-utils
+    - Add depends: hdparm, iw | wireless-tools, rfkill, util-linux
+    - Add suggests: acpi-call-dkms
+  * debian/tlp.postinst/postrm: mask/unmask systemd-rfkill@.service
+  * debian/patches/* removed (changes are in upstream now)
+
+  [ Andreas Tille ]
+  * Add Build-Depends: dh-systemd
+
+ -- Thomas Koch <linrunner@gmx.net>  Sat, 11 Oct 2014 22:42:24 +0200
+
+tlp (0.5-1) unstable; urgency=low
+
+  * Initial Debian package submission (Closes: #711471).
+
+ -- Thomas Koch <linrunner@gmx.net>  Sun, 31 Aug 2014 19:12:42 +0200
