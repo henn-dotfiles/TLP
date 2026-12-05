@@ -1,3 +1,10 @@
+tlp (1.12~git20261126.231b6b1-0henn2) resolute; urgency=medium
+
+  * Add henn/platform-profile-class and henn/pd-no-performance-on-
+    battery.
+
+ -- henn <henn@localhost>  Sat, 05 Dec 2026 14:12:32 +0700
+
 tlp (1.12~git20261126.231b6b1-0henn1) resolute; urgency=medium
 
   * Local build of upstream main 231b6b1 (1.12 dev) with debian/current

@@ -9,7 +9,15 @@ Ubuntu ships TLP 1.8.0, which has no `tlp-pd`. The desktop shell needs
 ## Branches
 
 - `henn/deb`: adds `debian/` from upstream's `debian/current` branch, with a
-  local `-0henn1` version above Ubuntu's.
+  local `-0henn<N>` version above Ubuntu's.
+- `henn/platform-profile-class`: when `/sys/firmware/acpi/platform_profile`
+  refuses a profile (it rejects `custom`), write it through
+  `/sys/class/platform-profile/*/profile`. Needed for
+  `PLATFORM_PROFILE_ON_PRF=custom` on Lenovo Legion/LOQ.
+- `henn/pd-no-performance-on-battery`: tlp-pd follows UPower's `OnBattery`
+  and offers no performance profile on battery: it is left out of
+  `Profiles`, refused by `Set(ActiveProfile)`, turned into balanced for
+  holds, and left for balanced if still active after unplugging.
 
 ## Build
 
