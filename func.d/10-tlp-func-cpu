@@ -499,6 +499,24 @@ set_nmi_watchdog () { # enable/disable nmi watchdog
 
 # --- Platform
 
+write_platform_profile_class () { # set a profile through the class interface
+    # The legacy file refuses some choices (e.g. "custom"), the per-handler
+    # files in /sys/class/platform-profile accept every choice they list.
+    # $1: profile
+    # rc: 0=written to at least one handler/1=none
+
+    local pp rc=1
+
+    for pp in /sys/class/platform-profile/*; do
+        if [ -f "$pp/choices" ] && wordinlist "$1" "$(read_sysf "$pp/choices")" \
+            && write_sysf "$1" "$pp/profile"; then
+            rc=0
+        fi
+    done
+
+    return $rc
+}
+
 set_platform_profile () { # set platform profile
     # $1: PP_PRF, PP_BAL, PP_SAV
 
@@ -530,7 +548,8 @@ set_platform_profile () { # set platform profile
         for pwr in $pwr_list; do
             [ -n "$pwr" ] || continue
             if wordinlist "$pwr" "$pwr_choices"; then
-                if write_sysf "$pwr" $FWACPID/platform_profile; then
+                if write_sysf "$pwr" $FWACPID/platform_profile \
+                    || write_platform_profile_class "$pwr"; then
                     echo_debug "pm" "set_platform_profile($1): $pwr" "$LOG_INFO"
                 else
                     echo_debug "pm" "set_platform_profile($1).write_error: $pwr" "$LOG_WARN"
