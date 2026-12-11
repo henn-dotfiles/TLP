@@ -518,3 +518,46 @@ set_radio_device_states () {
 
     return 0
 }
+
+set_bluetooth_by_power_source () {
+    # power source changed (or system startup): turn bluetooth on for AC,
+    # off for battery unless a device is connected
+    # global params: $_syspwr, $_ps_last
+
+    local iface powered try rc
+
+    # shellcheck disable=SC2154
+    [ "$_syspwr" != "$_ps_last" ] || return 0
+
+    case "$_syspwr" in
+        "$PS_AC")
+            device_switch bluetooth on
+            powered=true
+            ;;
+
+        "$PS_BAT")
+            if any_bluetooth_in_use; then
+                echo_debug "rf" "set_bluetooth_by_power_source.in_use"
+                return 0
+            fi
+            powered=false
+            ;;
+
+        *) return 0 ;;
+    esac
+
+    # power off via bluez because desktop shells cannot undo a rfkill block
+    get_bluetooth_ifaces
+    for iface in $_bifaces; do
+        # bluez needs a moment to get ready after startup or rfkill unblock
+        for try in 1 2 3 4 5; do
+            busctl --timeout=2 set-property org.bluez "/org/bluez/$iface" \
+                org.bluez.Adapter1 Powered b "$powered" > /dev/null 2>&1; rc=$?
+            [ "$rc" = "0" ] && break
+            sleep 0.5
+        done
+        echo_debug "rf" "set_bluetooth_by_power_source($iface): powered=$powered; try=$try; rc=$rc" "$(rc2log "$rc")"
+    done
+
+    return 0
+}
