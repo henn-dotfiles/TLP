@@ -294,6 +294,7 @@ case "$_cmd" in
 
                 # apply radio states
                 set_radio_device_states "$_pp_next" "startup"
+                set_bluetooth_by_power_source
                 ;;
 
             restart|force-reload)
@@ -352,6 +353,7 @@ case "$_cmd" in
                 set_radio_device_states "$_pp_next"
                 save_runconf
             fi
+            set_bluetooth_by_power_source
             # shellcheck disable=SC2154
             if [ "$RESTORE_THRESHOLDS_ON_BAT" = "1" ] \
                 && [ "$_syspwr" = "$PS_BAT" ] \
@@ -380,6 +382,7 @@ case "$_cmd" in
                 init_batteries_thresholds
             fi
             set_radio_device_states "$_pp_next"
+            set_bluetooth_by_power_source
             save_runconf
             unlock_tlp
 
@@ -399,6 +402,7 @@ case "$_cmd" in
             poweroff_drivebay "$_pp_next" 0
             [ "$X_TLP_USB_MODE" = "1" ] && set_usb_suspend 0 auto
             set_radio_device_states "$_pp_next"
+            set_bluetooth_by_power_source
             save_runconf
             unlock_tlp
 
@@ -473,6 +477,7 @@ case "$_cmd" in
                 init_batteries_thresholds "$BATDRV_RESUME_THRESHOLDS"
             fi
             [ $pp_changed -eq 0 ] && set_radio_device_states "$_pp_next"
+            set_bluetooth_by_power_source
             save_runconf
             unlock_tlp
         fi
