@@ -1,3 +1,10 @@
+tlp (1.12~git20261126.231b6b1-0henn3) resolute; urgency=medium
+
+  * Bluetooth follows the power source: on for AC, off for battery unless
+    a device is connected.
+
+ -- henn <henn@localhost>  Fri, 11 Dec 2026 12:00:00 +0700
+
 tlp (1.12~git20261126.231b6b1-0henn2) resolute; urgency=medium
 
   * Add henn/platform-profile-class and henn/pd-no-performance-on-

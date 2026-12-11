@@ -18,6 +18,9 @@ Ubuntu ships TLP 1.8.0, which has no `tlp-pd`. The desktop shell needs
   and offers no performance profile on battery: it is left out of
   `Profiles`, refused by `Set(ActiveProfile)`, turned into balanced for
   holds, and left for balanced if still active after unplugging.
+- `henn/bluetooth-power-source`: when the power source changes, and at
+  startup, turn Bluetooth on for AC and off for battery. It stays on if a
+  device is connected. Follows the power source, not the TLP profile.
 
 ## Build
 
